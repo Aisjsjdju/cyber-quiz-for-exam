@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#080d1b" />
+<title>Cyber Quest — Introduction to Cyber Security</title>
+<style>
+  :root {
+    --bg: #080d1b;
+    --panel: rgba(17, 26, 48, .88);
+    --panel-2: rgba(23, 35, 62, .9);
+    --line: rgba(148, 176, 226, .16);
+    --text: #eef4ff;
+    --muted: #9cabc8;
+    --cyan: #47e6e0;
+    --blue: #6f8cff;
+    --green: #36d995;
+    --red: #ff6f83;
+    --gold: #ffd36e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--text);
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background:
+      radial-gradient(ellipse at 12% 8%, rgba(52, 91, 190, .22), transparent 34%),
+      radial-gradient(ellipse at 88% 82%, rgba(26, 195, 177, .12), transparent 32%),
+      linear-gradient(145deg, #070b17, #0b1428 55%, #080d1b);
+    overflow-x: hidden;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .22;
+    background-image: linear-gradient(rgba(120,150,210,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(120,150,210,.06) 1px, transparent 1px);
+    background-size: 38px 38px; mask-image: linear-gradient(to bottom, black, transparent 85%);
+  }
+  button { font: inherit; }
+  .wrap { width: min(960px, calc(100% - 30px)); margin: 0 auto; padding: 28px 0 46px; position: relative; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 28px; }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-mark { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(140deg, rgba(71,230,224,.2), rgba(111,140,255,.23)); border: 1px solid rgba(71,230,224,.32); box-shadow: 0 0 28px rgba(71,230,224,.12), inset 0 0 18px rgba(71,230,224,.08); }
+  .brand-name { font-weight: 850; letter-spacing: .11em; font-size: 13px; }
+  .brand-sub { color: var(--muted); font-size: 11px; letter-spacing: .08em; margin-top: 3px; }
+  .pill { color: #b9c9e9; border: 1px solid var(--line); padding: 8px 12px; border-radius: 999px; background: rgba(15,24,44,.62); font-size: 12px; white-space: nowrap; }
+  .screen { display: none; animation: rise .35s ease both; }
+  .screen.active { display: block; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+  .hero { text-align: center; padding: 50px 24px 42px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(145deg, rgba(20,31,57,.9), rgba(10,18,36,.9)); box-shadow: 0 24px 80px rgba(0,0,0,.28); position: relative; overflow: hidden; }
+  .hero::before { content: ""; width: 340px; height: 340px; border-radius: 50%; position: absolute; left: 50%; top: -250px; transform: translateX(-50%); background: rgba(71,230,224,.13); filter: blur(36px); }
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--cyan); font-size: 11px; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; position: relative; }
+  h1 { font-size: clamp(35px, 7vw, 62px); line-height: 1.03; margin: 17px 0 12px; letter-spacing: -.045em; position: relative; }
+  h1 span { background: linear-gradient(90deg, #62f1e5, #91a9ff 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-copy { color: var(--muted); max-width: 560px; line-height: 1.7; margin: 0 auto; font-size: 14px; }
+  .feature-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 25px 0 28px; }
+  .feature { padding: 9px 13px; border: 1px solid var(--line); border-radius: 12px; color: #c8d4ec; background: rgba(255,255,255,.025); font-size: 12px; }
+  .primary-btn, .secondary-btn { border: 0; border-radius: 13px; padding: 14px 23px; cursor: pointer; font-weight: 800; transition: transform .18s, filter .18s, box-shadow .18s; }
+  .primary-btn { color: #06151b; background: linear-gradient(100deg, #5cf0dc, #81a5ff); box-shadow: 0 10px 30px rgba(71,230,224,.18); }
+  .primary-btn:hover, .secondary-btn:hover { transform: translateY(-2px); filter: brightness(1.07); }
+  .secondary-btn { color: var(--text); background: rgba(145,167,210,.12); border: 1px solid var(--line); }
+  .small-note { color: #7182a4; font-size: 11px; margin-top: 15px; }
+  .stats-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .stat-card { border: 1px solid var(--line); background: rgba(16,25,47,.72); border-radius: 16px; padding: 15px; text-align: center; }
+  .stat-number { font-size: 23px; font-weight: 850; color: var(--cyan); }
+  .stat-label { color: var(--muted); font-size: 11px; margin-top: 4px; text-transform: uppercase; letter-spacing: .1em; }
+  .game-panel { border: 1px solid var(--line); border-radius: 24px; background: var(--panel); padding: clamp(18px, 4vw, 30px); box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+  .game-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .unit-tag { display: inline-flex; align-items: center; gap: 7px; background: rgba(71,230,224,.08); border: 1px solid rgba(71,230,224,.2); color: var(--cyan); padding: 7px 10px; border-radius: 9px; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+  .score-tag { color: var(--gold); background: rgba(255,211,110,.08); border: 1px solid rgba(255,211,110,.18); padding: 7px 10px; border-radius: 9px; font-size: 12px; font-weight: 750; }
+  .progress-meta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 12px; margin-bottom: 9px; }
+  .progress-track { height: 7px; border-radius: 999px; background: rgba(141,160,199,.13); overflow: hidden; margin-bottom: 27px; }
+  .progress-fill { height: 100%; width: 0%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--blue)); transition: width .35s ease; box-shadow: 0 0 15px rgba(71,230,224,.32); }
+  .question-id { color: #8294b7; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+  .question { font-size: clamp(20px, 3.5vw, 27px); font-weight: 750; line-height: 1.35; letter-spacing: -.02em; margin: 0 0 22px; }
+  .options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .option { min-height: 66px; display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; cursor: pointer; padding: 13px 15px; color: var(--text); background: rgba(30,44,74,.62); border: 1px solid rgba(142,166,212,.17); border-radius: 14px; transition: .18s ease; }
+  .option:hover:not(:disabled) { border-color: rgba(71,230,224,.62); background: rgba(48,73,105,.65); transform: translateY(-1px); }
+  .option:disabled { cursor: default; }
+  .option-letter { flex: 0 0 30px; width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: #a9badb; background: rgba(142,166,212,.12); font-size: 12px; font-weight: 850; }
+  .option-text { font-size: 13px; line-height: 1.45; }
+  .option.correct { border-color: rgba(54,217,149,.75); background: rgba(21,117,80,.18); }
+  .option.correct .option-letter { color: #062015; background: var(--green); }
+  .option.wrong { border-color: rgba(255,111,131,.78); background: rgba(139,37,59,.18); }
+  .option.wrong .option-letter { color: #2b0710; background: var(--red); }
+  .feedback { display: none; border-radius: 13px; padding: 13px 15px; margin-top: 18px; font-size: 13px; line-height: 1.5; }
+  .feedback.show { display: block; animation: rise .2s ease both; }
+  .feedback.good { color: #a6f5d1; border: 1px solid rgba(54,217,149,.28); background: rgba(27,133,91,.12); }
+  .feedback.bad { color: #ffc0c9; border: 1px solid rgba(255,111,131,.28); background: rgba(153,44,65,.12); }
+  .bottom-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 22px; }
+  .streak { color: var(--muted); font-size: 12px; }
+  .streak strong { color: var(--gold); }
+  .next-btn { display: none; }
+  .next-btn.show { display: inline-flex; }
+  .result-panel { text-align: center; padding: 42px 24px; }
+  .result-icon { width: 82px; height: 82px; border-radius: 25px; display: grid; place-items: center; margin: 0 auto 18px; font-size: 38px; background: linear-gradient(145deg, rgba(71,230,224,.16), rgba(111,140,255,.18)); border: 1px solid rgba(71,230,224,.25); }
+  .result-panel h2 { font-size: clamp(28px, 5vw, 42px); margin: 0 0 9px; }
+  .result-panel p { color: var(--muted); line-height: 1.6; margin: 0 auto; max-width: 510px; }
+  .final-score { font-size: clamp(45px, 9vw, 72px); font-weight: 900; letter-spacing: -.05em; margin: 19px 0 5px; background: linear-gradient(90deg, var(--cyan), #9db0ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 530px; margin: 25px auto; }
+  .result-stat { background: rgba(255,255,255,.035); border: 1px solid var(--line); padding: 13px 8px; border-radius: 13px; }
+  .result-stat b { display: block; font-size: 20px; }
+  .result-stat span { color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; }
+  .result-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .review { text-align: left; margin-top: 28px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .review h3 { font-size: 15px; margin: 0 0 12px; }
+  .review-item { border: 1px solid var(--line); background: rgba(255,255,255,.025); border-radius: 12px; padding: 12px; margin-top: 9px; }
+  .review-q { font-size: 12px; line-height: 1.5; font-weight: 700; }
+  .review-a { color: var(--green); font-size: 11px; margin-top: 7px; }
+  .review-yours { color: var(--red); font-size: 11px; margin-top: 4px; }
+  .footer { color: #687a9c; text-align: center; font-size: 11px; margin-top: 20px; }
+  @media (max-width: 620px) {
+    .wrap { width: min(100% - 20px, 960px); padding-top: 17px; }
+    .topbar { margin-bottom: 17px; }
+    .pill { font-size: 10px; padding: 7px 9px; }
+    .hero { padding: 38px 17px 32px; border-radius: 22px; }
+    .options { grid-template-columns: 1fr; gap: 9px; }
+    .option { min-height: 58px; }
+    .stats-strip { gap: 8px; }
+    .stat-card { padding: 12px 6px; }
+    .stat-number { font-size: 19px; }
+    .stat-label { font-size: 9px; }
+    .game-panel { border-radius: 19px; }
+    .bottom-row { align-items: flex-end; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⚡</div>
+      <div><div class="brand-name">CYBER QUEST</div><div class="brand-sub">INTRODUCTION TO CYBER SECURITY</div></div>
+    </div>
+    <div class="pill">BCA · Semester 3 · PART I</div>
+  </header>
+
+  <main>
+    <section id="startScreen" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">▰ &nbsp; Training simulation</div>
+        <h1>ENTER THE <span>CYBER ARENA</span></h1>
+        <p class="hero-copy">Test your cybersecurity knowledge with 40 multiple-choice questions. Choose the right answer, build your streak and beat your previous score.</p>
+        <div class="feature-row">
+          <div class="feature">🎯 40 MCQ Questions</div>
+          <div class="feature">🔀 Random questions & options</div>
+          <div class="feature">⚡ Instant feedback</div>
+        </div>
+        <button id="startBtn" class="primary-btn">START THE GAME&nbsp; →</button>
+        <div class="small-note">No internet required · Your progress stays in this browser</div>
+      </div>
+      <div class="stats-strip">
+        <div class="stat-card"><div class="stat-number">40</div><div class="stat-label">Questions</div></div>
+        <div class="stat-card"><div class="stat-number">1</div><div class="stat-label">Mark each</div></div>
+        <div class="stat-card"><div class="stat-number" id="bestScoreHome">0/40</div><div class="stat-label">Best score</div></div>
+      </div>
+    </section>
+
+    <section id="quizScreen" class="screen">
+      <div class="game-panel">
+        <div class="game-head">
+          <div class="unit-tag">◈ &nbsp; <span id="unitLabel">UNIT A</span></div>
+          <div class="score-tag">★ SCORE: <span id="scoreNow">0</span></div>
+        </div>
+        <div class="progress-meta"><span id="questionCounter">QUESTION 1 / 40</span><span id="percentLabel">0% COMPLETED</span></div>
+        <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+        <div id="questionId" class="question-id">QUESTION 1.A.1</div>
+        <h2 id="questionText" class="question">Question text</h2>
+        <div id="optionsBox" class="options"></div>
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+        <div class="bottom-row">
+          <div class="streak">🔥 Current streak: <strong id="streakNow">0</strong></div>
+          <button id="nextBtn" class="primary-btn next-btn">NEXT QUESTION&nbsp; →</button>
+        </div>
+      </div>
+      <div class="footer">Tip: You can also use keys 1, 2, 3 and 4 to select an option.</div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="game-panel result-panel">
+        <div class="result-icon" id="resultIcon">🏆</div>
+        <div class="eyebrow">Simulation complete</div>
+        <h2 id="resultTitle">MISSION COMPLETE</h2>
+        <div id="finalScore" class="final-score">0/40</div>
+        <p id="resultMessage">Your result message.</p>
+        <div class="result-grid">
+          <div class="result-stat"><b id="correctCount">0</b><span>Correct</span></div>
+          <div class="result-stat"><b id="wrongCount">0</b><span>Incorrect</span></div>
+          <div class="result-stat"><b id="accuracyCount">0%</b><span>Accuracy</span></div>
+        </div>
+        <div class="result-actions">
+          <button id="retryBtn" class="primary-btn">PLAY AGAIN&nbsp; ↻</button>
+          <button id="wrongOnlyBtn" class="secondary-btn">RETRY WRONG ANSWERS</button>
+        </div>
+        <div id="reviewBox" class="review" style="display:none">
+          <h3>📘 REVIEW YOUR ANSWERS</h3>
+          <div id="reviewList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div class="footer">CYBER QUEST · Learn. Practice. Improve.</div>
+</div>
+
+<script>
+const questionBank = [
+  {id:'1.A.1', unit:'UNIT A · SECURITY SERVICES', q:'Which security service protects information from unauthorized disclosure?', options:['Confidentiality','Integrity','Authentication','Non-repudiation'], answer:'Confidentiality'},
+  {id:'1.A.2', unit:'UNIT A · SECURITY SERVICES', q:'Which service ensures that data has not been altered improperly?', options:['Integrity','Confidentiality','Authentication','Non-repudiation'], answer:'Integrity'},
+  {id:'1.A.3', unit:'UNIT A · SECURITY SERVICES', q:'Which method is explicitly listed for entity authentication?', options:['Fixed password and OTP','Confidentiality','Integrity','Authentication'], answer:'Fixed password and OTP'},
+  {id:'1.A.4', unit:'UNIT A · SECURITY SERVICES', q:'Cybersecurity is described in the syllabus as an extended version of which area?', options:['Network security','Confidentiality','Integrity','Authentication'], answer:'Network security'},
+  {id:'1.A.5', unit:'UNIT A · SECURITY SERVICES', q:'Which of the following is a type of cybersecurity listed in the syllabus?', options:['Cloud security','Confidentiality','Integrity','Authentication'], answer:'Cloud security'},
+  {id:'1.A.6', unit:'UNIT A · SECURITY SERVICES', q:'Which of the following is identified as a possible weakness in cybersecurity?', options:['Vulnerability','Confidentiality','Integrity','Authentication'], answer:'Vulnerability'},
+  {id:'1.A.7', unit:'UNIT A · SECURITY SERVICES', q:'Which combination best represents the relationship among threats, attacks and vulnerabilities?', options:['A vulnerability is always harmless','Vulnerabilities can be exploited by attacks arising from threats','Threats and attacks are identical','Attacks exist without vulnerabilities'], answer:'Vulnerabilities can be exploited by attacks arising from threats'},
+  {id:'1.B.8', unit:'UNIT B · CYBER THREATS', q:'What is a program designed to harm or compromise a computer system generally called?', options:['Malware','Spyware','Ransomware','Eavesdropping'], answer:'Malware'},
+  {id:'1.B.9', unit:'UNIT B · CYBER THREATS', q:'Which malicious program is specifically associated with encrypting data for extortion?', options:['Ransomware','Malware','Spyware','Eavesdropping'], answer:'Ransomware'},
+  {id:'1.B.10', unit:'UNIT B · CYBER THREATS', q:'What term refers to secretly listening to communications or information?', options:['Eavesdropping','Malware','Spyware','Ransomware'], answer:'Eavesdropping'},
+  {id:'1.B.11', unit:'UNIT B · CYBER THREATS', q:'What is a weakness caused by technology, configuration or security-policy issues called?', options:['Vulnerability','Malware','Spyware','Ransomware'], answer:'Vulnerability'},
+  {id:'1.B.12', unit:'UNIT B · CYBER THREATS', q:'Which term describes a sustained, targeted threat activity identified in the syllabus?', options:['Advanced persistent threat','Malware','Spyware','Ransomware'], answer:'Advanced persistent threat'},
+  {id:'1.B.13', unit:'UNIT B · CYBER THREATS', q:'Which malicious program can replicate itself by infecting other files or systems?', options:['Virus','Malware','Spyware','Ransomware'], answer:'Virus'},
+  {id:'1.B.14', unit:'UNIT B · CYBER THREATS', q:'Which pairing is marked as correct in the question bank?', options:['Malware','Ransomware','Spyware','Eavesdropping'], answer:'Ransomware'},
+  {id:'1.C.15', unit:'UNIT C · ETHICAL HACKING', q:'A person who performs hacking activities with authorization for security purposes is commonly termed what?', options:['Ethical hacker','Cracker','Forensics investigator','Cybernaut'], answer:'Ethical hacker'},
+  {id:'1.C.16', unit:'UNIT C · ETHICAL HACKING', q:'What is the main purpose of distinguishing threats, attacks and vulnerabilities?', options:['To understand different stages and aspects of security risk','Ethical hacker','Cracker','Forensics investigator'], answer:'To understand different stages and aspects of security risk'},
+  {id:'1.C.17', unit:'UNIT C · ETHICAL HACKING', q:'Which topic is explicitly included under ethical hacking and social engineering?', options:['Information assurance','Ethical hacker','Cracker','Forensics investigator'], answer:'Information assurance'},
+  {id:'1.C.18', unit:'UNIT C · ETHICAL HACKING', q:'Hackers and crackers are listed as concepts under which syllabus unit?', options:['Ethical Hacking','Ethical hacker','Cracker','Forensics investigator'], answer:'Ethical Hacking'},
+  {id:'1.C.19', unit:'UNIT C · ETHICAL HACKING', q:'Which of the following is included in the scope of ethical hacking?', options:['Threats and attack vectors','Ethical hacker','Cracker','Forensics investigator'], answer:'Threats and attack vectors'},
+  {id:'1.C.20', unit:'UNIT C · ETHICAL HACKING', q:'Which statement best distinguishes an attack from a vulnerability?', options:['An attack is an attempt to exploit a weakness, while a vulnerability is the weakness itself','Ethical hacker','Cracker','Forensics investigator'], answer:'An attack is an attempt to exploit a weakness, while a vulnerability is the weakness itself'},
+  {id:'1.C.21', unit:'UNIT C · ETHICAL HACKING', q:'Which sequence best supports an ethical-hacking assessment?', options:['Identify threats/attack vectors, assess vulnerabilities, and act within an authorized scope','Ethical hacker','Cracker','Forensics investigator'], answer:'Identify threats/attack vectors, assess vulnerabilities, and act within an authorized scope'},
+  {id:'1.D.22', unit:'UNIT D · CYBER FORENSICS', q:'What is evidence collected from digital devices for an investigation called?', options:['Digital evidence','Cyber forensics','Physical security','Video surveillance'], answer:'Digital evidence'},
+  {id:'1.D.23', unit:'UNIT D · CYBER FORENSICS', q:'What field deals with investigation of cyber incidents using forensic methods?', options:['Cyber forensics','Digital evidence','Physical security','Video surveillance'], answer:'Cyber forensics'},
+  {id:'1.D.24', unit:'UNIT D · CYBER FORENSICS', q:'Which role is specifically mentioned in the syllabus?', options:['Forensics investigator','Digital evidence','Cyber forensics','Physical security'], answer:'Forensics investigator'},
+  {id:'1.D.25', unit:'UNIT D · CYBER FORENSICS', q:'What is the process of examining digital material to support an investigation called?', options:['Forensics investigation','Digital evidence','Cyber forensics','Physical security'], answer:'Forensics investigation'},
+  {id:'1.D.26', unit:'UNIT D · CYBER FORENSICS', q:'Which topic is part of the cyber-crime unit?', options:['Cybercrime methodologies and types','Digital evidence','Cyber forensics','Physical security'], answer:'Cybercrime methodologies and types'},
+  {id:'1.D.27', unit:'UNIT D · CYBER FORENSICS', q:'Which item is directly relevant to preserving and examining digital evidence?', options:['Storage media','Digital evidence','Cyber forensics','Physical security'], answer:'Storage media'},
+  {id:'1.D.28', unit:'UNIT D · CYBER FORENSICS', q:'Which approach best fits the syllabus description of cybercrime investigation?', options:['Use an investigation process involving digital evidence, forensic roles and forensic tools','Digital evidence','Cyber forensics','Physical security'], answer:'Use an investigation process involving digital evidence, forensic roles and forensic tools'},
+  {id:'1.E.29', unit:'UNIT E · PHYSICAL SECURITY', q:'What type of security protects organizational facilities and physical assets?', options:['Physical security','Access control','Biometrics','Video surveillance'], answer:'Physical security'},
+  {id:'1.E.30', unit:'UNIT E · PHYSICAL SECURITY', q:'Which system is used to control and monitor entry to protected areas?', options:['Access control and monitoring system','Physical security','Access control','Biometrics'], answer:'Access control and monitoring system'},
+  {id:'1.E.31', unit:'UNIT E · PHYSICAL SECURITY', q:'Which technology is listed as an organizational physical-security measure?', options:['Biometrics','Physical security','Access control','Video surveillance'], answer:'Biometrics'},
+  {id:'1.E.32', unit:'UNIT E · PHYSICAL SECURITY', q:'Which of the following is specifically mentioned with biometrics?', options:['Smart card','Physical security','Access control','Biometrics'], answer:'Smart card'},
+  {id:'1.E.33', unit:'UNIT E · PHYSICAL SECURITY', q:'What facility is specifically discussed in relation to safety and security?', options:['Data centre','Physical security','Access control','Biometrics'], answer:'Data centre'},
+  {id:'1.E.34', unit:'UNIT E · PHYSICAL SECURITY', q:'Which combination most directly addresses organizational physical protection?', options:['Access control, biometrics, smart cards and video surveillance','Physical security','Access control','Biometrics'], answer:'Access control, biometrics, smart cards and video surveillance'},
+  {id:'1.F.35', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which operating system is named as a cybersecurity tool in the syllabus?', options:['Kali Linux','Smart card','Data centre','OTP'], answer:'Kali Linux'},
+  {id:'1.F.36', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which category of tool is listed as attack related?', options:['Attack-related tool','Kali Linux','Smart card','Data centre'], answer:'Attack-related tool'},
+  {id:'1.F.37', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which category is specifically associated with managing passwords?', options:['Password management tool/website','Kali Linux','Smart card','Data centre'], answer:'Password management tool/website'},
+  {id:'1.F.38', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which tool is explicitly named under open-source cybersecurity tools?', options:['Kali Linux','Smart card','OTP','Video surveillance'], answer:'Kali Linux'},
+  {id:'1.F.39', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which option correctly groups the three tool-related topics in Unit 6?', options:['Attack-related tools','Password management tools/websites','Kali Linux','All of these'], answer:'All of these'},
+  {id:'1.F.40', unit:'UNIT F · CYBERSECURITY TOOLS', q:'Which selection most directly matches the syllabus focus of Unit 6?', options:['Attack-related tools only','Password management tools only','Open-source cybersecurity tools including attack-related tools, password management tools/websites and Kali Linux','Physical security tools only'], answer:'Open-source cybersecurity tools including attack-related tools, password management tools/websites and Kali Linux'}
+];
+
+const $ = (id) => document.getElementById(id);
+let quizQuestions = [];
+let current = 0;
+let score = 0;
+let streak = 0;
+let answers = [];
+let locked = false;
+
+function shuffle(array) {
+  const copy = [...array];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function showScreen(screenId) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  $(screenId).classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+function getBest() {
+  try { return Number(localStorage.getItem('cyberQuestBest') || 0); } catch (_) { return 0; }
+}
+function setBest(value) {
+  try { localStorage.setItem('cyberQuestBest', String(value)); } catch (_) {}
+}
+function updateBestDisplay() { $('bestScoreHome').textContent = `${getBest()}/40`; }
+function startGame(wrongOnly = false) {
+  const source = wrongOnly ? answers.filter(a => !a.correct).map(a => a.question) : questionBank;
+  if (!source.length) return;
+  quizQuestions = shuffle(source).map(q => ({...q, shuffledOptions: shuffle(q.options)}));
+  current = 0; score = 0; streak = 0; answers = []; locked = false;
+  $('scoreNow').textContent = '0';
+  $('streakNow').textContent = '0';
+  $('nextBtn').classList.remove('show');
+  showScreen('quizScreen');
+  renderQuestion();
+}
+function renderQuestion() {
+  locked = false;
+  const q = quizQuestions[current];
+  const total = quizQuestions.length;
+  $('unitLabel').textContent = q.unit;
+  $('questionCounter').textContent = `QUESTION ${current + 1} / ${total}`;
+  $('percentLabel').textContent = `${Math.round((current / total) * 100)}% COMPLETED`;
+  $('progressFill').style.width = `${(current / total) * 100}%`;
+  $('questionId').textContent = `QUESTION ${q.id}`;
+  $('questionText').textContent = q.q;
+  $('scoreNow').textContent = score;
+  $('streakNow').textContent = streak;
+  $('feedback').className = 'feedback';
+  $('feedback').textContent = '';
+  $('nextBtn').classList.remove('show');
+  const box = $('optionsBox');
+  box.innerHTML = '';
+  q.shuffledOptions.forEach((option, i) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'option';
+    btn.innerHTML = `<span class="option-letter">${i + 1}</span><span class="option-text"></span>`;
+    btn.querySelector('.option-text').textContent = option;
+    btn.addEventListener('click', () => chooseAnswer(option, btn));
+    box.appendChild(btn);
+  });
+}
+function chooseAnswer(selected, selectedBtn) {
+  if (locked) return;
+  locked = true;
+  const q = quizQuestions[current];
+  const isCorrect = selected === q.answer;
+  if (isCorrect) { score++; streak++; } else { streak = 0; }
+  answers.push({question: q, selected, correct: isCorrect});
+  [...$('optionsBox').children].forEach(btn => {
+    const text = btn.querySelector('.option-text').textContent;
+    btn.disabled = true;
+    if (text === q.answer) btn.classList.add('correct');
+    if (btn === selectedBtn && !isCorrect) btn.classList.add('wrong');
+  });
+  const feedback = $('feedback');
+  feedback.className = `feedback show ${isCorrect ? 'good' : 'bad'}`;
+  feedback.innerHTML = isCorrect
+    ? `✓ <strong>Correct answer!</strong> +1 point. Keep going!`
+    : `✕ <strong>Not quite.</strong> Correct answer: <strong></strong>`;
+  if (!isCorrect) feedback.querySelector('strong:last-child').textContent = q.answer;
+  $('scoreNow').textContent = score;
+  $('streakNow').textContent = streak;
+  $('percentLabel').textContent = `${Math.round(((current + 1) / quizQuestions.length) * 100)}% COMPLETED`;
+  $('progressFill').style.width = `${((current + 1) / quizQuestions.length) * 100}%`;
+  $('nextBtn').textContent = current === quizQuestions.length - 1 ? 'SEE RESULTS  →' : 'NEXT QUESTION  →';
+  $('nextBtn').classList.add('show');
+}
+function nextQuestion() {
+  if (!locked) return;
+  current++;
+  if (current >= quizQuestions.length) finishGame();
+  else renderQuestion();
+}
+function finishGame() {
+  const total = quizQuestions.length;
+  const wrong = total - score;
+  const accuracy = Math.round((score / total) * 100);
+  const best = Math.max(getBest(), score);
+  setBest(best); updateBestDisplay();
+  $('resultIcon').textContent = accuracy >= 80 ? '🏆' : accuracy >= 50 ? '🎯' : '📚';
+  $('resultTitle').textContent = accuracy >= 80 ? 'OUTSTANDING WORK!' : accuracy >= 50 ? 'GOOD PROGRESS!' : 'KEEP TRAINING!';
+  $('finalScore').textContent = `${score}/${total}`;
+  $('resultMessage').textContent = accuracy >= 80
+    ? 'Excellent! You have a strong grip on these cybersecurity MCQs. Try again to improve your score.'
+    : accuracy >= 50
+      ? 'Nice effort. Review the incorrect answers and play again to strengthen the topics.'
+      : 'Every attempt is practice. Check the correct answers below, revise them and try again.';
+  $('correctCount').textContent = score;
+  $('wrongCount').textContent = wrong;
+  $('accuracyCount').textContent = `${accuracy}%`;
+  $('wrongOnlyBtn').style.display = wrong ? 'inline-block' : 'none';
+  $('reviewBox').style.display = 'block';
+  const reviewList = $('reviewList');
+  reviewList.innerHTML = '';
+  const wrongAnswers = answers.filter(a => !a.correct);
+  if (!wrongAnswers.length) {
+    const p = document.createElement('p'); p.style.color = 'var(--green)'; p.textContent = 'Perfect run! You answered every question correctly.'; reviewList.appendChild(p);
+  } else {
+    wrongAnswers.forEach((a, index) => {
+      const item = document.createElement('div'); item.className = 'review-item';
+      const q = document.createElement('div'); q.className = 'review-q'; q.textContent = `${index + 1}. ${a.question.id} — ${a.question.q}`;
+      const correct = document.createElement('div'); correct.className = 'review-a'; correct.textContent = `✓ Correct: ${a.question.answer}`;
+      const yours = document.createElement('div'); yours.className = 'review-yours'; yours.textContent = `✕ Your answer: ${a.selected}`;
+      item.append(q, correct, yours); reviewList.appendChild(item);
+    });
+  }
+  showScreen('resultScreen');
+}
+$('startBtn').addEventListener('click', () => startGame(false));
+$('nextBtn').addEventListener('click', nextQuestion);
+$('retryBtn').addEventListener('click', () => startGame(false));
+$('wrongOnlyBtn').addEventListener('click', () => startGame(true));
+document.addEventListener('keydown', (event) => {
+  if (!$('quizScreen').classList.contains('active') || locked) return;
+  const n = Number(event.key);
+  if (n >= 1 && n <= 4) {
+    const button = $('optionsBox').children[n - 1];
+    if (button) button.click();
+  }
+});
+updateBestDisplay();
+</script>
+</body>
+</html>
